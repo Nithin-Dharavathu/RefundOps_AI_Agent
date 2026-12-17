@@ -1,25 +1,72 @@
 import json
 import logging
-from langchain.tools import tool
-from object import ProductName
+import random
+
+from object_pydantic import ProductName
+
+from langchain_core.tools import tool
+from dotenv import load_dotenv
+from datetime import date
 
 load_dotenv()
 
+ticket_counter = 1000
+
 def load_data():
-    with open("//data/product_data.json", "r",encoding="utf-8") as f:
-        user_data = json.load(f)
-        return user_data
+    with open("data/product_data.json", "r",encoding="utf-8") as f:
+        return json.load(f)
 
 @tool
-def order_purchase_history(user_id: str) -> dict:
-    "function is used for know the order purchase history"
+def user_purchase_history(user_id: str) -> dict:
+    """Retrieve the customer's purchase history."""
 
     logging.info(f"using the order purchase history tool on the : {user_id}")
     data = load_data()
-    if not user_id in data:
+    if user_id not in data:
         return{"error" : "user not found"}
     return{
         "user_id" : user_id,
         "products" : data[user_id]
     }
 
+@tool
+def check_today_date() -> str:
+    """Retrieve today's actual date."""
+
+    logging.info("using the check_today_date tool")
+    return date.today().isoformat()
+
+@tool
+def ticket_escalation(user_id: str) -> dict:
+    """Escalate a refund ticket to a human representative."""
+
+    logging.info("ticket escalation tool is being used")
+    global ticket_counter
+    Humans = ["Ravi", "Vamshi", "Rahul", "Saniya", "Mahesh"]
+    ticket_counter += 1
+    return{
+            "ticket number" : ticket_counter,
+            "user_id" : user_id,
+            "escalated person" : random.choice(Humans)
+        }
+
+@tool
+def refund_eligibility(user_id:str, item:ProductName) -> dict:
+    """Check whether a customer is eligible for a refund."""
+
+    logging.info("using the refund eligibilty tool")
+    data = load_data()
+    
+    if user_id not in data:
+        return{"error" : "user not found"}
+    if item not in data[user_id]:
+        return{"error" : "Item not found"}
+
+    purchased_date = date.fromisoformat(data["user_id"]["item"]["date"])
+    today = date.today()
+    days = (today-purchased_date).days
+    if 0<= days <=7 :
+        return{"status" : "Refund eligible"}
+    return{
+        "status" : "Not Eligible for Refund"
+    }
