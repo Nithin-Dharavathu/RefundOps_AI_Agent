@@ -202,6 +202,23 @@ wheels = [
 ]
 
 [[package]]
+name = "groq"
+version = "1.7.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "anyio" },
+    { name = "distro" },
+    { name = "httpx" },
+    { name = "pydantic" },
+    { name = "sniffio" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0c/c1/20cb719bc21aa22df185c4aa60abc17680d7067d41fe0ca3fda98b75822b/groq-1.7.0.tar.gz", hash = "sha256:d582dbb3f071b92ca339baba83af9f57ba6f46a51c34b04565d7cb9badb2785b", size = 158918, upload-time = "2026-08-26T02:36:19.734Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3f/f6/c3d8ea3194d7d7d8292edd4dbb4b6832d29c2eab04887dda4a742e83902c/groq-1.7.0-py3-none-any.whl", hash = "sha256:cb1518f823423d4e52445859eb7d2918a927794cec12f8d5e50d9161e3690fc8", size = 143797, upload-time = "2026-08-26T02:36:18.497Z" },
+]
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -414,6 +431,20 @@ wheels = [
 ]
 
 [[package]]
+name = "langchain"
+version = "1.7.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "langchain-core" },
+    { name = "langgraph" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/75/a1/0fd122b43291056eafa256d407711f693ec5c2594ded380722f1d77f82ca/langchain-1.7.0.tar.gz", hash = "sha256:3bc542540004ad1af9390593f774e16601068eb6e82e1f36364a3b89ef5d74d4", size = 756447, upload-time = "2026-12-15T00:01:13.203Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl", hash = "sha256:5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e", size = 192789, upload-time = "2026-12-15T00:01:11.119Z" },
+]
+
+[[package]]
 name = "langchain-core"
 version = "1.9.5"
 source = { registry = "https://pypi.org/simple" }
@@ -434,6 +465,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d9/4b/bf36b942e66edc5431fca80d1530a57957fff819d6c3494fce8373d52493/langchain_core-1.9.5.tar.gz", hash = "sha256:85b500f1b685dcd2999b4a34e5764d46f2bcd51c8c1266e1157f61dc8169b7a2", size = 1040486, upload-time = "2026-12-14T21:09:32.574Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7b/8f/1041557ebf6acb3a9e11e802216e2a79479a951409165fa11eb0f46a2b36/langchain_core-1.9.5-py3-none-any.whl", hash = "sha256:4547d020187d68b430185647b6ab07ae9005a422e42e4d7198b50b9e4e33be3f", size = 597468, upload-time = "2026-12-14T21:09:31.089Z" },
+]
+
+[[package]]
+name = "langchain-groq"
+version = "1.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "groq" },
+    { name = "langchain-core" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8f/6b/f20ff541e7d50848306c379541bc204b77ffff07b088688b3d78fe1072fb/langchain_groq-1.2.1.tar.gz", hash = "sha256:0ce10a14be647bf7d1c1c66348c8d7124a8ab6857cc6d65e4984fed7b2215752", size = 194702, upload-time = "2026-11-18T17:27:06.216Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/30/bb/b02a9c5b97a3bca9950d5671d760bd0134176dba6d5eb34911e9dbea583d/langchain_groq-1.2.1-py3-none-any.whl", hash = "sha256:c279273547baf192c32013ea66f2da69ef6469e30b147483999911ff1ba5bf77", size = 21665, upload-time = "2026-11-18T17:27:05.091Z" },
 ]
 
 [[package]]
@@ -913,7 +957,9 @@ source = { virtual = "." }
 dependencies = [
     { name = "datetime" },
     { name = "dotenv" },
+    { name = "langchain" },
     { name = "langchain-core" },
+    { name = "langchain-groq" },
     { name = "langchain-huggingface" },
     { name = "langchain-openai" },
     { name = "langgraph" },
@@ -922,13 +968,16 @@ dependencies = [
     { name = "pandas" },
     { name = "pydantic" },
     { name = "python-dotenv" },
+    { name = "uuid" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "datetime", specifier = ">=6.0" },
     { name = "dotenv", specifier = ">=0.9.9" },
+    { name = "langchain", specifier = ">=1.7.0" },
     { name = "langchain-core", specifier = ">=1.9.5" },
+    { name = "langchain-groq", specifier = ">=1.2.1" },
     { name = "langchain-huggingface", specifier = ">=1.3.0" },
     { name = "langchain-openai", specifier = ">=1.8.10" },
     { name = "langgraph", specifier = ">=1.3.4" },
@@ -937,6 +986,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "uuid", specifier = ">=1.30" },
 ]
 
 [[package]]
@@ -1189,6 +1239,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl", hash = "sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435", size = 137362, upload-time = "2026-12-15T06:58:41.065Z" },
 ]
+
+[[package]]
+name = "uuid"
+version = "1.30"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/63/f42f5aa951ebf2c8dac81f77a8edcc1c218640a2a35a03b9ff2d4aa64c3d/uuid-1.30.tar.gz", hash = "sha256:1f87cc004ac5120466f36c5beae48b4c48cc411968eed0eaecd3da82aa96193f", size = 5811, upload-time = "2007-05-26T11:13:24Z" }
 
 [[package]]
 name = "uuid-utils"

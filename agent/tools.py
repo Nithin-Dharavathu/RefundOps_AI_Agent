@@ -2,7 +2,7 @@ import json
 import logging
 import random
 
-from object_pydantic import ProductName
+from agent.object_pydantic import ProductName
 
 from langchain_core.tools import tool
 from dotenv import load_dotenv
@@ -51,7 +51,7 @@ def ticket_escalation(user_id: str) -> dict:
         }
 
 @tool
-def refund_eligibility(user_id:str, item:ProductName) -> dict:
+def refund_eligibility(user_id:str, item:str) -> dict:
     """Check whether a customer is eligible for a refund."""
 
     logging.info("using the refund eligibilty tool")
@@ -62,7 +62,7 @@ def refund_eligibility(user_id:str, item:ProductName) -> dict:
     if item not in data[user_id]:
         return{"error" : "Item not found"}
 
-    purchased_date = date.fromisoformat(data["user_id"]["item"]["date"])
+    purchased_date = date.fromisoformat(data[user_id][item]["date"])
     today = date.today()
     days = (today-purchased_date).days
     if 0<= days <=7 :
@@ -70,3 +70,5 @@ def refund_eligibility(user_id:str, item:ProductName) -> dict:
     return{
         "status" : "Not Eligible for Refund"
     }
+
+tools_list = [user_purchase_history, refund_eligibility, check_today_date, ticket_escalation]
