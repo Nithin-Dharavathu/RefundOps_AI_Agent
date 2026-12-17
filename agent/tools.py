@@ -12,6 +12,11 @@ load_dotenv()
 
 ticket_counter = 1000
 
+logging.basicConfig(
+    level=logging.INFO,
+    format=" %(asctime)s | %(levelname)s | %(message)s"
+)
+
 def load_data():
     with open("data/product_data.json", "r",encoding="utf-8") as f:
         return json.load(f)
