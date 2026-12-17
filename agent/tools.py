@@ -2,6 +2,8 @@ import json
 import logging
 import random
 
+from pathlib import Path
+
 from agent.object_pydantic import ProductName
 
 from langchain_core.tools import tool
@@ -12,13 +14,15 @@ load_dotenv()
 
 ticket_counter = 1000
 
+DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "product_data.json"
+
 logging.basicConfig(
     level=logging.INFO,
     format=" %(asctime)s | %(levelname)s | %(message)s"
 )
 
 def load_data():
-    with open("data/product_data.json", "r",encoding="utf-8") as f:
+    with open(DATA_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
 @tool
